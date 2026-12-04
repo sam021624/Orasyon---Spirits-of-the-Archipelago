@@ -14,7 +14,7 @@ namespace Orasyon.Battle
         Orasyon, Treasure, Victory, Defeat, Star, WordOfPower, Scramble, Hint, EnemyDeath
     }
 
-    public enum MusicTrack { None, Menu, Story, Battle, Boss, Chapter1, Chapter2, Chapter3, Chapter4, Chapter5 }
+    public enum MusicTrack { None, Menu, Story, Battle, Boss, Chapter1, Chapter2, Chapter3, Chapter4, Chapter5, Boss1, Boss2, Boss3, Boss4, Boss5 }
 
     /// <summary>
     /// Sound for the whole game. Every sound is synthesized at start-up (no audio files, so nothing to license):
@@ -226,6 +226,12 @@ namespace Orasyon.Battle
                 case MusicTrack.Chapter3: bpm = 114; scale = new[] { 0f, 1f, 5f, 7f, 10f };  density = 0.58f; droneNote = 58.27f; level = 0.82f; break;  // darker woods
                 case MusicTrack.Chapter4: bpm = 120; scale = new[] { 0f, 3f, 5f, 7f, 10f };  density = 0.63f; droneNote = 55f;    level = 0.85f; break;  // village tension
                 case MusicTrack.Chapter5: bpm = 126; scale = new[] { 0f, 2f, 5f, 7f, 9f };   density = 0.68f; droneNote = 51.91f; level = 0.88f; break;  // cosmic ocean
+                // Boss-specific tracks (more intense variations per chapter)
+                case MusicTrack.Boss1:    bpm = 138; scale = new[] { 0f, 1f, 4f, 6f, 8f };   density = 0.78f; droneNote = 65.41f; level = 0.92f; break;  // backyard guardian
+                case MusicTrack.Boss2:    bpm = 144; scale = new[] { 0f, 2f, 5f, 7f, 11f };  density = 0.80f; droneNote = 61.74f; level = 0.93f; break;  // forest horror
+                case MusicTrack.Boss3:    bpm = 150; scale = new[] { 0f, 1f, 3f, 7f, 10f };  density = 0.82f; droneNote = 58.27f; level = 0.94f; break;  // dark woods terror
+                case MusicTrack.Boss4:    bpm = 156; scale = new[] { 0f, 3f, 5f, 8f, 10f };  density = 0.85f; droneNote = 55f;    level = 0.95f; break;  // village nemesis
+                case MusicTrack.Boss5:    bpm = 162; scale = new[] { 0f, 1f, 5f, 7f, 11f };  density = 0.88f; droneNote = 51.91f; level = 0.96f; break;  // final chaos
                 // Generic tracks
                 case MusicTrack.Boss:     bpm = 132; scale = new[] { 0f, 1f, 5f, 7f, 8f };   density = 0.75f; droneNote = 55f;    level = 0.9f;  break;
                 case MusicTrack.Battle:   bpm = 108; scale = new[] { 0f, 2f, 4f, 7f, 9f };   density = 0.55f; droneNote = 65.41f; level = 0.8f;  break;

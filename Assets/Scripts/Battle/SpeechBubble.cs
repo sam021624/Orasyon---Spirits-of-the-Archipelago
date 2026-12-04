@@ -22,6 +22,7 @@ namespace Orasyon.Battle
         public void Show(string text, Vector2 worldPos)
         {
             if (routine != null) StopCoroutine(routine);
+            gameObject.SetActive(true);  // Ensure the component's GameObject is active before starting coroutine
             routine = StartCoroutine(ShowRoutine(text, worldPos));
         }
 

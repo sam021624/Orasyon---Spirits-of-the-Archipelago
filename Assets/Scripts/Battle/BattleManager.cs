@@ -1056,7 +1056,8 @@ namespace Orasyon.Battle
                 }
                 else
                 {
-                    int dmg = atk.RollDamage(rng) + mech.BonusEnemyDamage;   // an airborne Manananggal hits harder
+                    int dmg = atk.RollDamage(rng) + mech.BonusEnemyDamage;
+                    dmg = Mathf.RoundToInt(dmg * 1.35f);  // 35% global enemy damage buff
                     bool crit = rng.NextDouble() < atk.critChance;
                     if (crit) dmg *= 2;
                     anyCrit |= crit;
@@ -1564,7 +1565,17 @@ namespace Orasyon.Battle
             previousAttack = olderAttack = null;
             mech.Reset(enemy);
             if (enemy.isBoss)
-                AudioManager.SetMusic(MusicTrack.Boss);
+            {
+                // Select boss music based on current level
+                string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+                MusicTrack bossMusic = MusicTrack.Boss;  // fallback
+                if (sceneName == "Level1") bossMusic = MusicTrack.Boss1;
+                else if (sceneName == "Level2") bossMusic = MusicTrack.Boss2;
+                else if (sceneName == "Level3") bossMusic = MusicTrack.Boss3;
+                else if (sceneName == "Level4") bossMusic = MusicTrack.Boss4;
+                else if (sceneName == "Level5") bossMusic = MusicTrack.Boss5;
+                AudioManager.SetMusic(bossMusic);
+            }
             veilTarget = 0f;
             nextAttack = PickNextAttack(enemy);
             RefreshScrambleLabel();
