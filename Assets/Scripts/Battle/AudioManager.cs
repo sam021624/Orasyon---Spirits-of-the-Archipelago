@@ -14,7 +14,7 @@ namespace Orasyon.Battle
         Orasyon, Treasure, Victory, Defeat, Star, WordOfPower, Scramble, Hint, EnemyDeath
     }
 
-    public enum MusicTrack { None, Menu, Story, Battle, Boss }
+    public enum MusicTrack { None, Menu, Story, Battle, Boss, Chapter1, Chapter2, Chapter3, Chapter4, Chapter5 }
 
     /// <summary>
     /// Sound for the whole game. Every sound is synthesized at start-up (no audio files, so nothing to license):
@@ -98,7 +98,14 @@ namespace Orasyon.Battle
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             string n = scene.name;
-            wanted = n == "MainMenu" ? MusicTrack.Menu : n == "Story" ? MusicTrack.Story : n.StartsWith("Level") ? MusicTrack.Battle : wanted;
+            if (n == "MainMenu") wanted = MusicTrack.Menu;
+            else if (n == "Story") wanted = MusicTrack.Story;
+            else if (n == "Level1") wanted = MusicTrack.Chapter1;
+            else if (n == "Level2") wanted = MusicTrack.Chapter2;
+            else if (n == "Level3") wanted = MusicTrack.Chapter3;
+            else if (n == "Level4") wanted = MusicTrack.Chapter4;
+            else if (n == "Level5") wanted = MusicTrack.Chapter5;
+            else if (n.StartsWith("Level")) wanted = MusicTrack.Battle;  // fallback for any other Level scene
             Time.timeScale = 1f;
 
             // Every button in the scene gets click and hover sounds
@@ -213,10 +220,17 @@ namespace Orasyon.Battle
             float bpm; float[] scale; float density; float droneNote; float level;
             switch (track)
             {
-                case MusicTrack.Boss:   bpm = 132; scale = new[] { 0f, 1f, 5f, 7f, 8f };   density = 0.75f; droneNote = 55f;    level = 0.9f; break;
-                case MusicTrack.Battle: bpm = 108; scale = new[] { 0f, 2f, 4f, 7f, 9f };   density = 0.55f; droneNote = 65.41f; level = 0.8f; break;
-                case MusicTrack.Story:  bpm = 66;  scale = new[] { 0f, 3f, 5f, 7f, 10f };  density = 0.30f; droneNote = 73.42f; level = 0.7f; break;
-                default:                bpm = 78;  scale = new[] { 0f, 2f, 4f, 7f, 9f };   density = 0.40f; droneNote = 65.41f; level = 0.75f; break;
+                // Chapter-specific tracks
+                case MusicTrack.Chapter1: bpm = 96;  scale = new[] { 0f, 2f, 4f, 7f, 9f };   density = 0.45f; droneNote = 65.41f; level = 0.75f; break;  // peaceful backyard
+                case MusicTrack.Chapter2: bpm = 102; scale = new[] { 0f, 2f, 5f, 7f, 10f };  density = 0.52f; droneNote = 61.74f; level = 0.78f; break;  // mysterious forest
+                case MusicTrack.Chapter3: bpm = 114; scale = new[] { 0f, 1f, 5f, 7f, 10f };  density = 0.58f; droneNote = 58.27f; level = 0.82f; break;  // darker woods
+                case MusicTrack.Chapter4: bpm = 120; scale = new[] { 0f, 3f, 5f, 7f, 10f };  density = 0.63f; droneNote = 55f;    level = 0.85f; break;  // village tension
+                case MusicTrack.Chapter5: bpm = 126; scale = new[] { 0f, 2f, 5f, 7f, 9f };   density = 0.68f; droneNote = 51.91f; level = 0.88f; break;  // cosmic ocean
+                // Generic tracks
+                case MusicTrack.Boss:     bpm = 132; scale = new[] { 0f, 1f, 5f, 7f, 8f };   density = 0.75f; droneNote = 55f;    level = 0.9f;  break;
+                case MusicTrack.Battle:   bpm = 108; scale = new[] { 0f, 2f, 4f, 7f, 9f };   density = 0.55f; droneNote = 65.41f; level = 0.8f;  break;
+                case MusicTrack.Story:    bpm = 66;  scale = new[] { 0f, 3f, 5f, 7f, 10f };  density = 0.30f; droneNote = 73.42f; level = 0.7f;  break;
+                default:                  bpm = 78;  scale = new[] { 0f, 2f, 4f, 7f, 9f };   density = 0.40f; droneNote = 65.41f; level = 0.75f; break;
             }
 
             const int bars = 8;

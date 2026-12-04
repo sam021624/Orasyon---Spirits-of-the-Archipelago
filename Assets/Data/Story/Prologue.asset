@@ -103,3 +103,4 @@ MonoBehaviour:
     lolaOnStage: 0
     lolaPose: 0
   nextScene: Level1
+  creditsText: 

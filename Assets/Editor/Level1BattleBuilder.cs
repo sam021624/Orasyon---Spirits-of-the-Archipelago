@@ -228,6 +228,27 @@ namespace Orasyon.EditorTools
             intentSo.FindProperty("label").objectReferenceValue = intentLabel;
             intentSo.ApplyModifiedPropertiesWithoutUndo();
 
+            // Speech bubble (enemy dialogue)
+            var speechRoot = Node("SpeechBubble", stage);
+            Anchor(speechRoot, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(600, 120));
+            speechRoot.gameObject.SetActive(false);
+            var speechBg = Panel("Background", speechRoot, new Color(1f, 1f, 0.95f, 0.95f), roundedSprite);
+            Stretch(speechBg.rectTransform);
+            AddOutline(speechBg.gameObject, new Color(0.1f, 0.1f, 0.1f), 3);
+            var speechPad = Node("Padding", speechRoot);
+            Anchor(speechPad, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+            speechPad.offsetMin = new Vector2(16, 12);
+            speechPad.offsetMax = new Vector2(-16, -12);
+            var speechLabel = Text("Text", speechPad, "", 28, new Color(0.1f, 0.08f, 0.05f), TextAlignmentOptions.Center);
+            Stretch(speechLabel.rectTransform);
+            speechLabel.enableWordWrapping = true;
+            var speechUi = speechRoot.gameObject.AddComponent<SpeechBubble>();
+            var speechSo = new SerializedObject(speechUi);
+            speechSo.FindProperty("root").objectReferenceValue = speechRoot;
+            speechSo.FindProperty("background").objectReferenceValue = speechBg;
+            speechSo.FindProperty("label").objectReferenceValue = speechLabel;
+            speechSo.ApplyModifiedPropertiesWithoutUndo();
+
             // Turn banner (bottom centre of the stage)
             var turnBg = Panel("TurnBanner", stage, new Color(0.20f, 0.46f, 0.22f, 0.92f), roundedSprite);
             turnBg.raycastTarget = false;
@@ -557,6 +578,7 @@ namespace Orasyon.EditorTools
             // Turn feedback and balance
             Set(m, "turnIndicator", turnUi);
             Set(m, "intentUI", intentUi);
+            Set(m, "speechBubble", speechUi);
 
             m.FindProperty("hintsPerChapter").intValue = 2;
             m.FindProperty("maxHintLength").intValue = 5;          // regular enemies

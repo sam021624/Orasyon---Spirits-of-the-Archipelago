@@ -85,6 +85,7 @@ namespace Orasyon.Battle
         [Header("Turn feedback")]
         [SerializeField] private TurnIndicator turnIndicator;
         [SerializeField] private EnemyIntentUI intentUI;
+        [SerializeField] private SpeechBubble  speechBubble;
 
 
         [Header("Orasyon (the book's prayer)")]
@@ -159,6 +160,7 @@ namespace Orasyon.Battle
         private EnemyAttack nextAttack;
         private EnemyAttack previousAttack, olderAttack;
         private int         enemyTurnIndex;
+        private int         tauntCounter;              // random taunts every few player turns
 
         // Statistics for stars, the result screen and telemetry
         private readonly BattleStats stats = new BattleStats();
@@ -266,6 +268,14 @@ namespace Orasyon.Battle
             busy = true;
             RefreshInput();
             yield return WalkTo(playerAnimator, player, playerHomeX);
+            var enemy = CurrentEnemy;
+            string intro = EnemyDialogue.Intro(enemy);
+            if (intro.Length > 0 && speechBubble != null)
+            {
+                Vector2 pos = EnemyRect.anchoredPosition + new Vector2(0f, (enemy != null ? enemy.spriteSize : 300f) * 0.6f + 80f);
+                speechBubble.Show(intro, pos);
+                yield return new WaitForSeconds(intro.Length * 0.05f + 1.5f);
+            }
             busy = false;
             RefreshInput();
             ShowIntent();
@@ -503,7 +513,19 @@ namespace Orasyon.Battle
             if (orasyonMeter != null) orasyonMeter.Add(word.Length);
             ApplyWordTileEffects(fx);
             if (playerHP <= 0 && CheckPlayerDefeat()) yield break;   // a Sumpa (hex) tile can be fatal
-            if (enemyHP > 0) ApplyStatusWord(word, enemy);
+            if (enemyHP > 0)
+            {
+                ApplyStatusWord(word, enemy);
+                if (weakness && speechBubble != null)
+                {
+                    string line = EnemyDialogue.Weakness(enemy);
+                    if (line.Length > 0)
+                    {
+                        Vector2 pos = EnemyRect.anchoredPosition + new Vector2(0f, (enemy != null ? enemy.spriteSize : 300f) * 0.6f + 80f);
+                        speechBubble.Show(line, pos);
+                    }
+                }
+            }
 
             // Enemy defeated → next encounter (or victory)
             if (enemyHP <= 0)
@@ -886,6 +908,16 @@ namespace Orasyon.Battle
             Popup(EnemyRect, "The sky darkens!", new Color(0.75f, 0.7f, 1f), 1.4f);
             StartCoroutine(Shake(0.5f, 12f));
             if (feedbackLabel != null) feedbackLabel.text += $"\n<color=#B9A6FF>Phase {mech.Phase}: the Bakunawa grows hungrier.</color>";
+            var enemy = CurrentEnemy;
+            if (speechBubble != null)
+            {
+                string line = EnemyDialogue.PhaseChange(enemy);
+                if (line.Length > 0)
+                {
+                    Vector2 pos = EnemyRect.anchoredPosition + new Vector2(0f, (enemy != null ? enemy.spriteSize : 300f) * 0.6f + 80f);
+                    speechBubble.Show(line, pos);
+                }
+            }
         }
 
         /// <summary>Refreshes everything that shows creature rules: status line, veil, and the telegraphed move.</summary>
@@ -1064,6 +1096,17 @@ namespace Orasyon.Battle
             ShowFeedback(msg, landed == 0);
             RefreshHearts();
             RefreshStatus();
+
+            if (enemyHP > 0 && enemyHP * 100 / enemy.maxHP <= 20 && speechBubble != null && rng.NextDouble() < 0.5)
+            {
+                string line = EnemyDialogue.LowHP(enemy);
+                if (line.Length > 0)
+                {
+                    Vector2 pos = EnemyRect.anchoredPosition + new Vector2(0f, enemy.spriteSize * 0.6f + 80f);
+                    speechBubble.Show(line, pos);
+                    yield return new WaitForSeconds(1.2f);
+                }
+            }
 
             yield return ApplyGridEffect(enemy, atk);
 
@@ -1420,6 +1463,18 @@ namespace Orasyon.Battle
         private void FinishTurn()
         {
             EnsurePlayableBoard();
+            tauntCounter++;
+            if (tauntCounter >= 3 && speechBubble != null && rng.NextDouble() < 0.4)
+            {
+                var enemy = CurrentEnemy;
+                string line = EnemyDialogue.Taunt(enemy);
+                if (line.Length > 0)
+                {
+                    Vector2 pos = EnemyRect.anchoredPosition + new Vector2(0f, (enemy != null ? enemy.spriteSize : 300f) * 0.6f + 80f);
+                    speechBubble.Show(line, pos);
+                }
+                tauntCounter = 0;
+            }
             busy = false;
             RefreshInput();
             if (turnIndicator != null) turnIndicator.ShowPlayerTurn();
@@ -1504,10 +1559,12 @@ namespace Orasyon.Battle
             powerPotionsAwarded = 0;
             if (orasyonMeter != null) orasyonMeter.ResetCharge();
             enemyTurnIndex = 0;
+            tauntCounter = 0;
             enemyDotTurns = 0; enemyStunned = false;
             previousAttack = olderAttack = null;
             mech.Reset(enemy);
-            AudioManager.SetMusic(enemy.isBoss ? MusicTrack.Boss : MusicTrack.Battle);
+            if (enemy.isBoss)
+                AudioManager.SetMusic(MusicTrack.Boss);
             veilTarget = 0f;
             nextAttack = PickNextAttack(enemy);
             RefreshScrambleLabel();

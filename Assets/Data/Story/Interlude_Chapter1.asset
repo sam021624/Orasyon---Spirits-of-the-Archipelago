@@ -22,53 +22,64 @@ MonoBehaviour:
     flash: 0
     changeBackground: {fileID: 0}
     lolaOnStage: 0
+    lolaPose: 0
   - speaker: 1
     text: Lola? Lola, can you hear me? The Duwende King is gone. He went back into
       his mound!
     flash: 0
     changeBackground: {fileID: 0}
     lolaOnStage: 0
+    lolaPose: 0
   - speaker: 2
     text: I heard every word, apo. You were strong, and you were respectful. That
       is how an albularyo wins.
     flash: 0
     changeBackground: {fileID: 0}
     lolaOnStage: 0
+    lolaPose: 0
   - speaker: 1
     text: So it's over? I can come home now?
     flash: 0
     changeBackground: {fileID: 0}
     lolaOnStage: 0
+    lolaPose: 0
   - speaker: 2
     text: Not yet. The duwende were only the first to stir. Listen... do you hear
       the leaves?
     flash: 0
     changeBackground: {fileID: 0}
     lolaOnStage: 0
+    lolaPose: 0
   - speaker: 1
     text: Something big is moving in the trees. And I smell... smoke? Like a cigar?
     flash: 0
     changeBackground: {fileID: 0}
     lolaOnStage: 0
+    lolaPose: 0
   - speaker: 2
     text: The Kapre. He sits in the oldest balete, and his smoke can hide even the
       clearest path.
     flash: 0
     changeBackground: {fileID: 0}
     lolaOnStage: 0
+    lolaPose: 0
   - speaker: 2
     text: Speak clearly, apo. Your words must cut through the smoke.
     flash: 0
     changeBackground: {fileID: 0}
     lolaOnStage: 0
+    lolaPose: 0
   - speaker: 1
     text: Then I'll find him. Book of Orasyon, take me to the old balete!
     flash: 0
     changeBackground: {fileID: 0}
     lolaOnStage: 0
+    lolaPose: 0
   - speaker: 0
     text: The pages turn on their own, and the world turns with them.
     flash: 1
     changeBackground: {fileID: 2800000, guid: 94755aca10b64c14a84f75766027ec33, type: 3}
     lolaOnStage: 0
+    lolaPose: 0
   nextScene: Level2
+  creditsText: 
