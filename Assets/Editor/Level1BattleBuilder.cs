@@ -323,6 +323,10 @@ namespace Orasyon.EditorTools
             var bottom = Panel("Bottom", canvas, Wood);
             Anchor(bottom.rectTransform, new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(0, 520));
             var bottomGroup = bottom.gameObject.AddComponent<CanvasGroup>();
+            
+            // Add themed background texture
+            AddThemedBackground(bottom.transform, spec);
+            
             var trim = Panel("TopTrim", bottom.transform, Gold);
             Anchor(trim.rectTransform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(0, 6));
 
@@ -916,6 +920,47 @@ namespace Orasyon.EditorTools
             var s = go.AddComponent<Shadow>();
             s.effectColor = new Color(0f, 0f, 0f, 0.45f);
             s.effectDistance = new Vector2(0f, -4f);
+        }
+
+        /// <summary>Adds a themed background texture to the bottom panel based on the chapter theme.</summary>
+        private static void AddThemedBackground(Transform parent, ChapterSpec spec)
+        {
+            // Load the themed texture
+            string textureName = spec.chapter switch
+            {
+                1 => "Ground",
+                2 => "Bark",
+                3 => "Stone",
+                4 => "Tiles",
+                5 => "Water",
+                _ => "Ground"
+            };
+            
+            string texturePath = $"Assets/Sprites/UIBackgrounds/Chapter{spec.chapter}_{textureName}.png";
+            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath);
+            
+            if (texture == null)
+            {
+                Debug.LogWarning($"[Level1BattleBuilder] Could not load themed texture: {texturePath}");
+                return;
+            }
+            
+            // Create background node - this goes FIRST so it renders behind everything
+            var bgNode = new GameObject("ThemedBackground", typeof(RectTransform));
+            bgNode.transform.SetParent(parent, false);
+            bgNode.transform.SetAsFirstSibling(); // Render behind everything
+            
+            var bgRect = bgNode.GetComponent<RectTransform>();
+            Stretch(bgRect);
+            
+            // Add RawImage with the texture
+            var rawImage = bgNode.AddComponent<RawImage>();
+            rawImage.texture = texture;
+            rawImage.color = new Color(1f, 1f, 1f, 0.35f); // 35% opacity for visible but subtle effect
+            rawImage.raycastTarget = false;
+            
+            // Tile the texture using UV coordinates
+            rawImage.uvRect = new Rect(0, 0, 3, 1.5f); // Tile 3x horizontally, 1.5x vertically
         }
     }
 }
