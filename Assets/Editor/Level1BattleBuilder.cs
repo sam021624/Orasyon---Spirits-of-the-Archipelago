@@ -179,7 +179,7 @@ namespace Orasyon.EditorTools
             // ── Stage (top 560px) ────────────────────────────────────────────
             var stage = Node("Stage", canvas);
             Anchor(stage, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(0, 560));
-            stage.gameObject.AddComponent<Image>().color = new Color(0.09f, 0.13f, 0.10f);
+            stage.gameObject.AddComponent<Image>().color = new Color(0, 0, 0, 0);  // Transparent - show background through
             stage.gameObject.AddComponent<RectMask2D>();
 
             var parallax = BuildBackground(stage, spec.backgroundPack);
@@ -465,7 +465,7 @@ namespace Orasyon.EditorTools
             Anchor((RectTransform)menu.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-16, 20), new Vector2(580, 64));
 
             // ── Tutorial popup ───────────────────────────────────────────────
-            var tutPanel = Panel("TutorialPanel", canvas, new Color(0.07f, 0.05f, 0.12f, 0.96f), panelSprite);
+            var tutPanel = Panel("TutorialPanel", canvas, new Color(0.07f, 0.05f, 0.12f, 0.92f), panelSprite);
             Anchor(tutPanel.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -96), new Vector2(780, 450));
             AddOutline(tutPanel.gameObject, Gold, 2);
             var tutTitle = Text("Title", tutPanel.transform, "Tutorial", 32, Gold, TextAlignmentOptions.Center, FontStyles.Bold);

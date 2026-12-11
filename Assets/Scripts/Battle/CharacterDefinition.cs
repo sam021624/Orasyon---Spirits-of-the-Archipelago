@@ -20,6 +20,8 @@ namespace Orasyon.Battle
         [Header("Info")]
         public string displayName = "Spirit";
         public bool   isBoss;
+        [Tooltip("If this is a boss, the treasure it drops when defeated. Leave empty for no drop.")]
+        public TreasureDefinition bossReward;
 
         [Header("Stats")]
         public int    maxHP        = 50;

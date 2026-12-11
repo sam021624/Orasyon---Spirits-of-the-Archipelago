@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Orasyon.Battle.CharacterDefinition
   displayName: Santelmo
   isBoss: 0
+  bossReward: {fileID: 0}
   maxHP: 35
   attackDamage: 3
   attackName: Fire Orb

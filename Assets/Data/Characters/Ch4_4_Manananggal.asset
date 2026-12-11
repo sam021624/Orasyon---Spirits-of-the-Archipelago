@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Orasyon.Battle.CharacterDefinition
   displayName: Manananggal
   isBoss: 1
+  bossReward: {fileID: 0}
   maxHP: 140
   attackDamage: 4
   attackName: Claw Swipe

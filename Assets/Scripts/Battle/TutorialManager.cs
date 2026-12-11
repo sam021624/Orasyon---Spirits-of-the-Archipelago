@@ -40,7 +40,7 @@ namespace Orasyon.Battle
         private void Start()
         {
             battle.SetTutorialLocks(lockGrid: true, lockActions: true);
-            if (bottomGroup != null) bottomGroup.alpha = 0f;
+            if (bottomGroup != null) bottomGroup.alpha = 1f;  // Show bottom UI immediately
 
             nextButton.onClick.AddListener(OnNext);
             battle.OnPlayerAttack += HandleAttack;
@@ -76,7 +76,7 @@ namespace Orasyon.Battle
                         "Build a word by clicking <b>any</b> letters, in any order. Words need at least <b>3 letters</b>.\n\n" +
                         "Only real words light up the <b>Attack</b> button. Longer words and rare letters hit harder.",
                         "Show me!");
-                    if (bottomGroup != null) StartCoroutine(Fade(bottomGroup, 1f));
+                    // Bottom UI already visible from start, no need to fade in
                     break;
 
                 case Step.Spell:

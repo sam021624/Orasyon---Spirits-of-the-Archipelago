@@ -572,6 +572,15 @@ namespace Orasyon.Battle
         {
             AudioManager.Play(Sfx.EnemyDeath);
             yield return DefeatRoutine(enemyAnimator, enemy, fadeOut: true);
+            
+            // Drop treasure if this boss has one
+            if (enemy.isBoss && enemy.bossReward != null)
+            {
+                newTreasure = PlayerProgress.Grant(enemy.bossReward);
+                AudioManager.Play(Sfx.Treasure);
+                yield return TreasureDropRoutine(enemy.bossReward, enemy);
+            }
+            
             enemyIndex++;
             if (CurrentEnemy == null)
             {
@@ -579,11 +588,12 @@ namespace Orasyon.Battle
                 RefreshInput();
                 HideIntent();
                 if (turnIndicator != null) turnIndicator.Hide();
-                if (bossReward != null)
+                // Also check chapter bossReward as fallback (for backwards compatibility)
+                if (bossReward != null && enemy.bossReward == null)
                 {
                     newTreasure = PlayerProgress.Grant(bossReward);
                     AudioManager.Play(Sfx.Treasure);
-                    yield return TreasureDropRoutine(bossReward);
+                    yield return TreasureDropRoutine(bossReward, enemy);
                 }
                 PlayerProgress.CompleteStage(chapterNumber);
                 ShowResult(victory: true);
@@ -1409,9 +1419,9 @@ namespace Orasyon.Battle
         }
 
         /// <summary>Bookworm-style drop: the treasure pops out where the boss fell, then flies to its shelf slot.</summary>
-        private IEnumerator TreasureDropRoutine(TreasureDefinition treasure)
+        private IEnumerator TreasureDropRoutine(TreasureDefinition treasure, CharacterDefinition enemy)
         {
-            ShowFeedback($"<color=#FFD700>Destroyed!</color>  The {enemies[enemies.Length - 1].displayName} dropped <b>{treasure.displayName}</b>!", true);
+            ShowFeedback($"<color=#FFD700>Destroyed!</color>  The {enemy.displayName} dropped <b>{treasure.displayName}</b>!", true);
             if (dropIconTemplate == null || treasure.icon == null) { yield return new WaitForSeconds(1f); yield break; }
 
             var drop = Instantiate(dropIconTemplate, dropIconTemplate.transform.parent);
