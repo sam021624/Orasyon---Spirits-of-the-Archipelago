@@ -23,6 +23,7 @@ MonoBehaviour:
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 0}
   - speaker: 1
     text: Lola? Lola, can you hear me? The Duwende King is gone. He went back into
       his mound!
@@ -30,6 +31,7 @@ MonoBehaviour:
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: 1e84429f6e02045ceac55cb15b929f5f, type: 3}
   - speaker: 2
     text: I heard every word, apo. You were strong, and you were respectful. That
       is how an albularyo wins.
@@ -37,12 +39,14 @@ MonoBehaviour:
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: dadce9145de5a43a4ae12c75bf12f0a0, type: 3}
   - speaker: 1
     text: So it's over? I can come home now?
     flash: 0
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: 2294454073513425eaec60aae32cfdab, type: 3}
   - speaker: 2
     text: Not yet. The duwende were only the first to stir. Listen... do you hear
       the leaves?
@@ -50,12 +54,14 @@ MonoBehaviour:
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: 2c0727cab5b4042a48971efd71e2857d, type: 3}
   - speaker: 1
     text: Something big is moving in the trees. And I smell... smoke? Like a cigar?
     flash: 0
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: c5063c47986724ed09d1318c64adef7a, type: 3}
   - speaker: 2
     text: The Kapre. He sits in the oldest balete, and his smoke can hide even the
       clearest path.
@@ -63,23 +69,27 @@ MonoBehaviour:
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: 92dbc9559f82f4a7b939dc818c575e3c, type: 3}
   - speaker: 2
     text: Speak clearly, apo. Your words must cut through the smoke.
     flash: 0
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: dcfd87a29b31d470c96c8f64c7c359f5, type: 3}
   - speaker: 1
     text: Then I'll find him. Book of Orasyon, take me to the old balete!
     flash: 0
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: 894a449b6c200480fae28c7e3a7df1aa, type: 3}
   - speaker: 0
     text: The pages turn on their own, and the world turns with them.
     flash: 1
     changeBackground: {fileID: 2800000, guid: 94755aca10b64c14a84f75766027ec33, type: 3}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 0}
   nextScene: Level2
   creditsText: 

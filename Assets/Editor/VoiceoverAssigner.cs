@@ -30,7 +30,34 @@ namespace Orasyon.EditorTools
             Debug.Log($"[VoiceoverAssigner] Found {narratorClips.Count} Narrator, {lolaClips.Count} Lola, {apoClips.Count} Apo clips");
             Debug.Log($"[VoiceoverAssigner] Prologue has {prologue.lines.Length} lines");
 
-            // Manual mapping based on the Prologue dialogue order
+            AssignVoiceovers(prologue, narratorClips, lolaClips, apoClips, "Prologue");
+        }
+
+        [MenuItem("Tools/Orasyon/Assign Voiceovers to Chapter 1 Interlude")]
+        public static void AssignChapter1Voiceovers()
+        {
+            var chapter1 = AssetDatabase.LoadAssetAtPath<StoryScript>("Assets/Data/Story/Interlude_Chapter1.asset");
+            if (chapter1 == null)
+            {
+                Debug.LogError("[VoiceoverAssigner] Could not find Interlude_Chapter1.asset");
+                return;
+            }
+
+            // Load Chapter 1 voiceover clips from ch1 subfolders
+            var narratorClips = new List<AudioClip>(); // No narrator for ch1
+            var lolaClips = LoadLolaClips_Ch1();
+            var apoClips = LoadApoClips_Ch1();
+
+            Debug.Log($"[VoiceoverAssigner] Found {lolaClips.Count} Lola (ch1), {apoClips.Count} Apo (ch1) clips");
+            Debug.Log($"[VoiceoverAssigner] Chapter 1 Interlude has {chapter1.lines.Length} lines");
+
+            AssignVoiceovers(chapter1, narratorClips, lolaClips, apoClips, "Chapter 1 Interlude");
+        }
+
+        /// <summary>Common voiceover assignment logic</summary>
+        private static void AssignVoiceovers(StoryScript story, List<AudioClip> narratorClips, List<AudioClip> lolaClips, List<AudioClip> apoClips, string storyName)
+        {
+            // Manual mapping based on the dialogue order
             // Line index -> Audio clip assignment
             var mapping = new Dictionary<int, AudioClip>();
 
@@ -39,9 +66,9 @@ namespace Orasyon.EditorTools
             int lolaIndex = 0;
             int apoIndex = 0;
 
-            for (int i = 0; i < prologue.lines.Length; i++)
+            for (int i = 0; i < story.lines.Length; i++)
             {
-                var line = prologue.lines[i];
+                var line = story.lines[i];
                 
                 switch (line.speaker)
                 {
@@ -51,7 +78,7 @@ namespace Orasyon.EditorTools
                             mapping[i] = narratorClips[narratorIndex];
                             narratorIndex++;
                         }
-                        else
+                        else if (narratorClips.Count > 0)
                         {
                             Debug.LogWarning($"[VoiceoverAssigner] Line {i}: Narrator has no more clips (need {narratorIndex + 1}, have {narratorClips.Count})");
                         }
@@ -84,13 +111,13 @@ namespace Orasyon.EditorTools
             }
 
             // Apply the mapping
-            var so = new SerializedObject(prologue);
+            var so = new SerializedObject(story);
             var linesProperty = so.FindProperty("lines");
 
             int assignedCount = 0;
             int skippedCount = 0;
 
-            for (int i = 0; i < prologue.lines.Length; i++)
+            for (int i = 0; i < story.lines.Length; i++)
             {
                 if (mapping.TryGetValue(i, out AudioClip clip))
                 {
@@ -100,8 +127,8 @@ namespace Orasyon.EditorTools
                         lineProperty.FindPropertyRelative("voiceover").objectReferenceValue = clip;
                         assignedCount++;
                         
-                        string speaker = prologue.lines[i].speaker.ToString();
-                        string text = prologue.lines[i].text.Substring(0, Mathf.Min(50, prologue.lines[i].text.Length));
+                        string speaker = story.lines[i].speaker.ToString();
+                        string text = story.lines[i].text.Substring(0, Mathf.Min(50, story.lines[i].text.Length));
                         Debug.Log($"  Line {i} ({speaker}): \"{text}...\" -> {clip.name} ({clip.length:F1}s)");
                     }
                     else
@@ -118,10 +145,10 @@ namespace Orasyon.EditorTools
             }
 
             so.ApplyModifiedProperties();
-            EditorUtility.SetDirty(prologue);
+            EditorUtility.SetDirty(story);
             AssetDatabase.SaveAssets();
 
-            Debug.Log($"[VoiceoverAssigner] Complete! Assigned {assignedCount} voiceovers, skipped {skippedCount}");
+            Debug.Log($"[VoiceoverAssigner] {storyName} Complete! Assigned {assignedCount} voiceovers, skipped {skippedCount}");
             
             if (skippedCount > 0)
             {
@@ -130,6 +157,10 @@ namespace Orasyon.EditorTools
                     "2. Record additional voice clips for missing lines");
             }
         }
+
+        // ════════════════════════════════════════════════════════════════════════════════
+        // Prologue Clips (root level)
+        // ════════════════════════════════════════════════════════════════════════════════
 
         /// <summary>Load narrator clips from Resources/VoiceOver/narrator/</summary>
         private static List<AudioClip> LoadNarratorClips()
@@ -186,6 +217,54 @@ namespace Orasyon.EditorTools
                 else
                 {
                     break; // Stop when we hit the first missing file
+                }
+            }
+            
+            return clips;
+        }
+
+        // ════════════════════════════════════════════════════════════════════════════════
+        // Chapter 1 Clips (ch1 subfolder)
+        // ════════════════════════════════════════════════════════════════════════════════
+
+        /// <summary>Load lola clips from Resources/VoiceOver/lola/ch1/ (lola-8.mp3 through lola-11.mp3)</summary>
+        private static List<AudioClip> LoadLolaClips_Ch1()
+        {
+            var clips = new List<AudioClip>();
+            
+            // Based on the files you have: lola-8, lola-9, lola-10, lola-11
+            for (int i = 8; i <= 15; i++) // Try a range that includes your files
+            {
+                var clip = Resources.Load<AudioClip>($"VoiceOver/lola/ch1/lola-{i}");
+                if (clip != null)
+                {
+                    clips.Add(clip);
+                }
+                else if (i > 11) // Only break after trying past your known range
+                {
+                    break;
+                }
+            }
+            
+            return clips;
+        }
+
+        /// <summary>Load apo clips from Resources/VoiceOver/apo/ch1/ (apo-5.mp3 through apo-8.mp3)</summary>
+        private static List<AudioClip> LoadApoClips_Ch1()
+        {
+            var clips = new List<AudioClip>();
+            
+            // Based on the files you have: apo-5, apo-6, apo-7, apo-8
+            for (int i = 5; i <= 12; i++) // Try a range that includes your files
+            {
+                var clip = Resources.Load<AudioClip>($"VoiceOver/apo/ch1/apo-{i}");
+                if (clip != null)
+                {
+                    clips.Add(clip);
+                }
+                else if (i > 8) // Only break after trying past your known range
+                {
+                    break;
                 }
             }
             
