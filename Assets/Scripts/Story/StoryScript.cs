@@ -33,6 +33,8 @@ namespace Orasyon.Story
         public bool lolaOnStage = true;
         [Tooltip("Auto = Lola talks while the line types. Give / Laugh / Heal play that animation once instead.")]
         public LolaPose lolaPose;
+        [Tooltip("Optional voiceover audio clip that plays when this dialogue line starts.")]
+        public AudioClip voiceover;
     }
 
     /// <summary>

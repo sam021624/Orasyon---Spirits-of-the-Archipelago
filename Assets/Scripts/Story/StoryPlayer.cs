@@ -60,6 +60,9 @@ namespace Orasyon.Story
         [SerializeField] private string lolaName       = "Lola Isidra";
         [SerializeField] private float  charsPerSecond = 45f;
 
+        [Header("Audio")]
+        [SerializeField] private AudioSource voiceoverSource;
+
         private static readonly Color AlbularyoColor = new Color(0.60f, 0.93f, 0.62f);
         private static readonly Color LolaColor      = new Color(1.00f, 0.80f, 0.45f);
 
@@ -85,6 +88,21 @@ namespace Orasyon.Story
             if (background != null && script != null) background.texture = script.background;
             advanceButton.onClick.AddListener(() => advanceRequested = true);
             skipButton.onClick.AddListener(Finish);
+
+            // Setup audio components
+            if (voiceoverSource == null)
+            {
+                voiceoverSource = gameObject.AddComponent<AudioSource>();
+                voiceoverSource.playOnAwake = false;
+                voiceoverSource.loop = false;
+            }
+
+            // Ensure AudioListener exists in the scene
+            if (FindObjectOfType<AudioListener>() == null)
+            {
+                gameObject.AddComponent<AudioListener>();
+                Debug.Log("[StoryPlayer] Added AudioListener to StoryPlayer");
+            }
 
             StartCoroutine(Run());
         }
@@ -136,13 +154,19 @@ namespace Orasyon.Story
                     yield return FlashRoutine(line.changeBackground);
 
                 ShowSpeaker(line);
-                yield return TypeLine(line.text);
+                yield return TypeLine(line);
                 if (line.lolaPose == LolaPose.Auto && lolaAnimator != null) lolaAnimator.ReturnToIdle();   // stop talking once the line is complete
 
                 advanceRequested = false;
                 continueHint.gameObject.SetActive(true);
                 while (!advanceRequested) yield return null;
                 continueHint.gameObject.SetActive(false);
+
+                // Stop voiceover when advancing to next line
+                if (voiceoverSource != null && voiceoverSource.isPlaying)
+                {
+                    voiceoverSource.Stop();
+                }
             }
 
             if (!string.IsNullOrWhiteSpace(script.creditsText) && creditsGroup != null)
@@ -231,13 +255,20 @@ namespace Orasyon.Story
             else lolaAnimator.ReturnToIdle();
         }
 
-        private IEnumerator TypeLine(string text)
+        private IEnumerator TypeLine(StoryLine line)
         {
+            string text = line.text;
             bodyText.text = text;
             bodyText.ForceMeshUpdate();
             int total = bodyText.textInfo.characterCount;
             bodyText.maxVisibleCharacters = 0;
             advanceRequested = false;
+
+            // Play voiceover when line starts typing
+            if (line.voiceover != null && voiceoverSource != null)
+            {
+                voiceoverSource.PlayOneShot(line.voiceover);
+            }
 
             float shown = 0f;
             while (shown < total)
