@@ -386,43 +386,22 @@ namespace Orasyon.EditorTools
             return clips;
         }
 
-        /// <summary>Load apo clips from Resources/VoiceOver/apo/ch3/
-        /// NOTE: The folder currently has files named lola-12, lola-13, lola-14 - loading them as-is
-        /// You may want to rename them to apo-12, apo-13, apo-14 for consistency</summary>
+        /// <summary>Load apo clips from Resources/VoiceOver/apo/ch3/ (apo-12.mp3 through apo-14.mp3)</summary>
         private static List<AudioClip> LoadApoClips_Ch3()
         {
             var clips = new List<AudioClip>();
             
-            // Try loading with both naming conventions
-            // First try apo naming (in case you rename them)
-            for (int i = 12; i <= 20; i++)
+            // Based on the files you have: apo-12, apo-13, apo-14
+            for (int i = 12; i <= 20; i++) // Try a range that includes your files
             {
                 var clip = Resources.Load<AudioClip>($"VoiceOver/apo/ch3/apo-{i}");
                 if (clip != null)
                 {
                     clips.Add(clip);
                 }
-            }
-            
-            // If no apo files found, try lola naming (current state)
-            if (clips.Count == 0)
-            {
-                for (int i = 12; i <= 20; i++)
+                else if (i > 14) // Only break after trying past your known range
                 {
-                    var clip = Resources.Load<AudioClip>($"VoiceOver/apo/ch3/lola-{i}");
-                    if (clip != null)
-                    {
-                        clips.Add(clip);
-                    }
-                    else if (i > 14)
-                    {
-                        break;
-                    }
-                }
-                
-                if (clips.Count > 0)
-                {
-                    Debug.LogWarning("[VoiceoverAssigner] Loading apo ch3 clips with 'lola' naming. Consider renaming them to 'apo' for consistency.");
+                    break;
                 }
             }
             

@@ -29,7 +29,7 @@ MonoBehaviour:
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
-    voiceover: {fileID: 8300000, guid: cd427efc5c232429ea4e76f2395c9d22, type: 3}
+    voiceover: {fileID: 8300000, guid: 54e7592c7f9f44c8eb1552db815f94e8, type: 3}
   - speaker: 2
     text: You held on to your words anyway. That is what matters. But the night is
       not over, apo.
@@ -44,7 +44,7 @@ MonoBehaviour:
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
-    voiceover: {fileID: 8300000, guid: 639f863b8c33f4b168e30ca838d60ebc, type: 3}
+    voiceover: {fileID: 8300000, guid: 1d5c723819166444fa8a2d36af2ce7b3, type: 3}
   - speaker: 2
     text: The Wak-Wak calls before it comes. And behind it, the Manananggal, who
       splits herself in two and hunts in the dark.
@@ -67,7 +67,7 @@ MonoBehaviour:
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
-    voiceover: {fileID: 8300000, guid: 98d03b3c47bc341e1abc2b70f5a81a69, type: 3}
+    voiceover: {fileID: 8300000, guid: 4d0635fd6edf24d779cc93ba1f7803e9, type: 3}
   - speaker: 0
     text: The book flips its pages, and the dark village rises around you.
     flash: 1
