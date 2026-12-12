@@ -22,12 +22,14 @@ MonoBehaviour:
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 0}
   - speaker: 1
     text: It's gone. The Tiyanak scrambled everything, Lola. Even my own thoughts.
     flash: 0
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: cd427efc5c232429ea4e76f2395c9d22, type: 3}
   - speaker: 2
     text: You held on to your words anyway. That is what matters. But the night is
       not over, apo.
@@ -35,12 +37,14 @@ MonoBehaviour:
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: de477f9641dd046d69e63901772ccda6, type: 3}
   - speaker: 1
     text: I hear wings. Big ones, over a village. I can see the rooftops.
     flash: 0
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: 639f863b8c33f4b168e30ca838d60ebc, type: 3}
   - speaker: 2
     text: The Wak-Wak calls before it comes. And behind it, the Manananggal, who
       splits herself in two and hunts in the dark.
@@ -48,6 +52,7 @@ MonoBehaviour:
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: bca68173cdc914c0f8269e85c04999fa, type: 3}
   - speaker: 2
     text: 'Remember: salt is her weakness. Words that bring the dawn will drive her
       off.'
@@ -55,17 +60,20 @@ MonoBehaviour:
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: b2c476e732c68485094e722b83bf9a3e, type: 3}
   - speaker: 1
     text: Salt and dawn. I'll remember. Take me to the rooftops.
     flash: 0
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: 98d03b3c47bc341e1abc2b70f5a81a69, type: 3}
   - speaker: 0
     text: The book flips its pages, and the dark village rises around you.
     flash: 1
     changeBackground: {fileID: 2800000, guid: 6149edabf493ece4abb2373cafa28218, type: 3}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 0}
   nextScene: Level4
   creditsText: 

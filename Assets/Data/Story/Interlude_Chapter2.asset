@@ -23,6 +23,7 @@ MonoBehaviour:
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 0}
   - speaker: 1
     text: Lola, the Kapre let me pass. The book is... brighter. It feels like it's
       waking up.
@@ -30,6 +31,7 @@ MonoBehaviour:
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: a1d1cfcac55d14963ae74e836c7a365c, type: 3}
   - speaker: 2
     text: Every spirit you answer with a true word gives it strength, apo. But listen.
       Do you see those lights?
@@ -37,6 +39,7 @@ MonoBehaviour:
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: 59928bf6360db4aea8c977459e7c169d, type: 3}
   - speaker: 1
     text: Little blue flames, floating between the trees. They seem to want me to
       follow them.
@@ -44,6 +47,7 @@ MonoBehaviour:
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: ca3848ba579b643ab9dd161dd406a7ed, type: 3}
   - speaker: 2
     text: Santelmo. Never follow it blindly. And deeper in that forest, I hear a
       baby crying. Do not go to it.
@@ -51,12 +55,14 @@ MonoBehaviour:
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: 3f4a74747a52847639dfcac83c015226, type: 3}
   - speaker: 1
     text: A baby? All alone in the forest?
     flash: 0
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: 9f791beba506f4c7c905051d25be6f4a, type: 3}
   - speaker: 2
     text: That is exactly what it wants you to think. Keep your wits, and keep your
       words sharp.
@@ -64,11 +70,13 @@ MonoBehaviour:
     changeBackground: {fileID: 0}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 8300000, guid: ee107cc06d30b4acc81376a164a6cc1d, type: 3}
   - speaker: 0
     text: The pages turn, and blue light fills the deep forest.
     flash: 1
     changeBackground: {fileID: 2800000, guid: 21e53a5d9d8e26748bd2b468f196cd8c, type: 3}
     lolaOnStage: 0
     lolaPose: 0
+    voiceover: {fileID: 0}
   nextScene: Level3
   creditsText: 
